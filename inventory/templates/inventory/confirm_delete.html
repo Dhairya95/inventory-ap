@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+  <h1>Delete {{ product.name }}?</h1>
+  <p>Its stock history will be deleted too.</p>
+  <form method="post">{% csrf_token %}<button class="danger">Delete</button></form>
+  <p><a href="{% url 'product_detail' product.pk %}">Cancel</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ product.name }}</h1>
+<p>SKU: {{ product.sku }} | Category: {{ product.category }} | Price: ¥{{ product.price }}</p>
+<p>In stock: <b {% if product.is_low %}class="low"{% endif %}>{{ product.quantity }}</b>
+   (warn at {{ product.reorder_level }})</p>
+<p><a href="{% url 'product_edit' product.pk %}">Edit</a> |
+   <a href="{% url 'product_delete' product.pk %}">Delete</a></p>
+<div class="card narrow">
+  <h2>Stock in / out</h2>
+  <form method="post">{% csrf_token %}{{ form.as_p }}<button>Update stock</button></form>
+</div>
+<h2>History</h2>
+{% include "inventory/movements.html" %}
+{% endblock %}

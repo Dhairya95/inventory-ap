@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Products</h1>
+<p><a class="button" href="{% url 'product_new' %}">Add product</a></p>
+<form method="get" class="row">
+  <input name="q" value="{{ search }}" placeholder="Search name or SKU">
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in categories %}
+    <option value="{{ c.pk }}" {% if selected == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+    {% endfor %}
+  </select>
+  <button>Search</button>
+</form>
+<table>
+  <tr><th>Name</th><th>SKU</th><th>Category</th><th>Price</th><th>Quantity</th></tr>
+  {% for p in page %}
+  <tr><td><a href="{% url 'product_detail' p.pk %}">{{ p.name }}</a></td>
+      <td>{{ p.sku }}</td><td>{{ p.category }}</td><td>¥{{ p.price }}</td>
+      <td {% if p.is_low %}class="low"{% endif %}>{{ p.quantity }}</td></tr>
+  {% empty %}<tr><td colspan="5">No products found.</td></tr>{% endfor %}
+</table>
+{% include "inventory/pager.html" %}
+{% endblock %}
